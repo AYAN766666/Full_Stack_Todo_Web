@@ -26,7 +26,7 @@ export interface SignupCredentials {
 class AuthService {
   // LOGIN
   async login(credentials: LoginCredentials): Promise<TokenResponse> {
-    const response = await fetch(`${API_BASE_URL}/auth/login`, {
+    const response = await fetch(`${`http://localhost:8000`}/auth/login`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(credentials),
@@ -44,7 +44,7 @@ class AuthService {
 
   // SIGNUP
   async signup(credentials: SignupCredentials): Promise<TokenResponse> {
-    const response = await fetch(`${API_BASE_URL}/auth/register`, {
+    const response = await fetch(`${`http://localhost:8000`}/auth/register`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(credentials),
@@ -65,7 +65,7 @@ class AuthService {
     const token = this.getToken();
     if (token) {
       try {
-        await fetch(`${API_BASE_URL}/auth/logout`, {
+        await fetch(`${`http://localhost:8000`}/auth/logout`, {
           method: 'POST',
           headers: { Authorization: `Bearer ${token}` },
         });
@@ -92,7 +92,7 @@ class AuthService {
     if (!token) return null;
 
     try {
-      const response = await fetch(`${API_BASE_URL}/auth/me`, {
+      const response = await fetch(`${`http://localhost:8000`}/auth/me`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       if (!response.ok) return null;
