@@ -67,7 +67,7 @@ class ApiService {
     const token = this.getToken();
     if (!token) return [];
 
-    const response = await fetch(`${API_BASE_URL}/tasks/`, {
+    const response = await fetch(`${`https://ayanu8-full-stack-todo-web.hf.space`}/tasks/`, {
       headers: {
         Authorization: `Bearer ${token}`,
       },
@@ -107,7 +107,7 @@ class ApiService {
     const token = this.getToken();
     if (!token) return null;
 
-    const response = await fetch(`${API_BASE_URL}/tasks/${taskId}`, {
+    const response = await fetch(`${`https://ayanu8-full-stack-todo-web.hf.space`}/tasks/${taskId}`, {
       method: 'PUT',
       headers: {
         'Content-Type': 'application/json',
@@ -127,7 +127,7 @@ class ApiService {
     const token = this.getToken();
     if (!token) return false;
 
-    const response = await fetch(`${API_BASE_URL}/tasks/${taskId}`, {
+    const response = await fetch(`${`https://ayanu8-full-stack-todo-web.hf.space`}/tasks/${taskId}`, {
       method: 'DELETE',
       headers: {
         Authorization: `Bearer ${token}`,
@@ -151,7 +151,7 @@ class ApiService {
     if (!token) return null;
 
     const response = await fetch(
-      `${API_BASE_URL}/tasks/${taskId}/complete?completed=${completed}`,
+      `${`https://ayanu8-full-stack-todo-web.hf.space`}/tasks/${taskId}/complete?completed=${completed}`,
       {
         method: 'PATCH',
         headers: {

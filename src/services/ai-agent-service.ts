@@ -36,7 +36,7 @@ export const sendAiAgentMessage = async (
 
     // ✅ POST request - send the message in a JSON object
     const response = await axios.post(
-      `${API_BASE_URL}/ai-agent/message`,
+      `${`https://ayanu8-full-stack-todo-web.hf.space`}/ai-agent/message`,
       { message }, // Send message in a JSON object
       {
         headers: {
@@ -74,7 +74,7 @@ export const sendAiAgentMessage = async (
 export const checkAiAgentHealth = async (): Promise<boolean> => {
   try {
     const response = await axios.get(
-      `${API_BASE_URL}/ai-agent/health`
+      `${`https://ayanu8-full-stack-todo-web.hf.space`}/ai-agent/health`
     );
     return response.data?.status === 'healthy';
   } catch (error) {
